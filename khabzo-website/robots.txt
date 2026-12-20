@@ -1,0 +1,10 @@
+# robots.txt for Khabzo General Services
+# Allow all search engine crawlers to index every page.
+User-agent: *
+Allow: /
+
+# Keep crawlers out of the design screenshots (not useful in search results)
+Disallow: /screenshots/
+
+# Sitemap address: the GitHub Pages site for this repository
+Sitemap: https://emkndw.github.io/wede5020-g2-2026-summative-1-portfolio-of-evidence-luthandokhumalo/sitemap.xml

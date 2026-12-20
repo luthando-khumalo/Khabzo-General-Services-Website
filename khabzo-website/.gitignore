@@ -1,0 +1,8 @@
+# Local database files (never publish customer data)
+server/data/
+# Dependencies (none are required, but keep npm folders out of Git)
+node_modules/
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/

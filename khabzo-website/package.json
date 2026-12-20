@@ -1,0 +1,14 @@
+{
+  "name": "khabzo-general-services-website",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Khabzo General Services: static business website plus a small Node.js API for enquiries.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning server/index.js",
+    "test": "node --no-warnings=ExperimentalWarning --test \"server/tests/**/*.test.js\""
+  }
+}
