@@ -1,0 +1,71 @@
+/* ==========================================================
+   Design tokens for the glass interface.
+   Used by every page except privacy.html (which keeps style.css).
+
+   Colour comes from the logo: its single steel grey, pushed
+   dark for text and light for the page, plus safety amber for
+   actions. Contrast figures are on --paper unless stated.
+   ========================================================== */
+:root {
+  /* colour */
+  --ink: #141a21;            /* body and headings, 17.4:1 */
+  --ink-soft: #46515d;       /* secondary text, 8.1:1 */
+  --steel: #828282;          /* logo grey: decoration only */
+  --steel-line: #75808c;     /* form field borders, 4:1 */
+  --slate: #1c252f;          /* dark bands */
+  --mist: #e9edf1;           /* page ground */
+  --paper: #ffffff;
+  --amber: #f2a900;          /* actions; --ink on it is 8.6:1 */
+  --amber-hover: #ffbb1f;
+  --amber-ink: #744e00;      /* links and placeholder text, 7.3:1 */
+  --amber-wash: #fff4d6;
+  --danger: #a8231c;
+  --danger-wash: #fff3f2;
+  --success: #1d6b32;
+  --success-wash: #eef8f0;
+  --on-dark: #f4f6f8;
+  --on-dark-soft: #c3ccd6;
+
+  /* surface tiers: 1 = solid (forms, tables, text), 2 = frosted, 3 = floating */
+  --surface-1: var(--paper);
+  --surface-2: rgb(255 255 255 / 0.78);
+  --surface-3: rgb(255 255 255 / 0.86);
+  --surface-dark: rgb(20 26 33 / 0.72);
+  --surface-2-solid: #f8f9fb;
+  --surface-dark-solid: #1a222c;
+
+  --blur-sm: 10px;
+  --blur-lg: 18px;
+
+  --line: rgb(20 26 33 / 0.12);
+  --line-specular: rgb(255 255 255 / 0.75);
+  --line-on-dark: rgb(255 255 255 / 0.16);
+
+  --shadow-1: 0 1px 2px rgb(20 26 33 / 0.06), 0 4px 14px rgb(20 26 33 / 0.05);
+  --shadow-2: 0 2px 4px rgb(20 26 33 / 0.08), 0 18px 40px rgb(20 26 33 / 0.14);
+
+  --radius-s: 6px;           /* controls */
+  --radius-m: 10px;          /* panels */
+  --radius-l: 18px;          /* hero stage and feature surfaces */
+
+  /* type: Montserrat matches the logo wordmark */
+  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 2.8vw, 3.4rem);
+
+  --space: clamp(3rem, 6vw, 5rem);
+  --wrap: 74rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* motion: only answers to a person's action */
+  --fast: 140ms;
+  --medium: 240ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --medium: 0ms; }
+}

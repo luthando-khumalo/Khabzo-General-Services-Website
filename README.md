@@ -15,12 +15,16 @@ khabzo-website/
 ├── contact.html        Contact details, maps, and contact form
 ├── privacy.html        Privacy notice (POPIA): what we collect and your rights
 ├── css/
-│   ├── style.css       Website styles and responsive layout
+│   ├── tokens.css      Design tokens
+│   ├── site.css        Styles for the five main pages
+│   ├── style.css       Styles for privacy.html only
 ├── js/
 │   ├── config.js       Settings to change when deploying (API address)
-│   ├── main.js         Interactivity, forms, validation, API requests
-│   ├── services-data.js  Service list, rates and lead times (shared with the server)
-│   └── vendor/         jQuery (copied, so the site works without a CDN)
+│   ├── main.js         Shared behaviour
+│   ├── services.js     Service cards and gallery
+│   ├── forms.js        Form validation and API requests
+│   ├── contact.js      Nearest office
+│   └── services-data.js  Service list, rates and lead times (shared with the server)
 ├── server/             Node.js API and small web server (full-stack part)
 │   ├── index.js        Routes, security headers, rate limit, static files
 │   ├── lib/            Validation (rules.js), quotes (quote.js), database (db.js)
@@ -39,6 +43,8 @@ khabzo-website/
 ├── package.json        Scripts: npm start, npm test
 └── README.md
 ```
+
+> December 2026: the five main pages were redesigned and jQuery was removed. See [docs/GLASS-REFACTOR.md](docs/GLASS-REFACTOR.md). Sections below that describe the earlier styling or jQuery are history.
 
 ## Sitemap
 
