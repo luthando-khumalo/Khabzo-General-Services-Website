@@ -10,7 +10,7 @@
   <meta name="keywords" content="construction services Durban, civil construction, supply of aggregates, plant hire and transport, plumbing services, earthworks, material haulage, yellow plant hire KwaZulu-Natal">
   <meta name="author" content="Khabzo General Services (Pty) Ltd">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0D0D0D">
+  <meta name="theme-color" content="#1c252f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khabzo General Services">
   <meta property="og:title" content="Our Services | Khabzo General Services">
@@ -28,246 +28,166 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self'; form-action 'self' mailto:; object-src 'none'; base-uri 'self'">
 
 
-  <!-- /* Google Fonts: Oswald (headings) and Inter (body text), matching the font stacks in style.css */ -->
+  <!-- /* Montserrat (headings, matches the logo) and Inter (body) */ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
 
-  <!-- /* External stylesheet: all visual design lives in css/style.css */ -->
-  <link rel="stylesheet" href="css/style.css">
-  <!-- /* If JavaScript is off, show the accordion answers instead of hiding them */ -->
-  <noscript><style>.accordion-panel { display: block !important; }</style></noscript>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- /* Site header: logo + main navigation, shared across every page */ -->
-  <header>
-    <a href="index.html">
-      <img class="logo"
-           src="images/kgs-logo-240.png"
-           srcset="images/kgs-logo-240.png 240w, images/kgs-logo-480.png 480w, images/kgs-logo-960.png 960w"
-           sizes="(max-width: 480px) 120px, 160px"
-           width="240" height="150"
-           alt="Khabzo General Services logo">
-    </a>
-    <!-- /* Main navigation */ -->
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="services.html" aria-current="page">Services</a></li>
-        <li><a href="enquiry.html">Enquiry</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/kgs-logo-240.png" srcset="images/kgs-logo-240.png 240w, images/kgs-logo-480.png 480w"
+             sizes="84px" width="240" height="150" alt="Khabzo General Services home">
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="enquiry.html">Enquiry</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- /* Short intro line for the services list below */ -->
-    <section id="services-intro">
-      <h1>Our Services</h1>
-      <p>A full-scope offering built to support commercial, government, and municipal projects
-        from the ground up.</p>
-    </section>
-
-    <!-- /* Part 3: search, filter and sort controls. Hidden until JavaScript runs, because they need it. */ -->
-    <section id="service-search-section" aria-label="Search and filter services">
-      <div id="service-toolbar" class="service-toolbar" role="search" hidden>
-        <div class="form-group">
-          <label for="service-search">Search services</label>
-          <input type="search" id="service-search" name="service-search" placeholder="e.g. gravel, roads, pipes" autocomplete="off">
-        </div>
-        <div class="form-group">
-          <label for="service-category">Category</label>
-          <select id="service-category" name="service-category">
-            <option value="all">All categories</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="service-sort">Sort by</label>
-          <select id="service-sort" name="service-sort">
-            <option value="featured">Featured order</option>
-            <option value="name-asc">Name A-Z</option>
-            <option value="name-desc">Name Z-A</option>
-            <option value="fastest">Fastest to mobilise</option>
-          </select>
-        </div>
-        <button type="button" id="service-reset" class="secondary-button">Clear filters</button>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Our services</h1>
+        <p class="lead">For commercial, government and municipal projects, from groundworks onwards.</p>
       </div>
-      <p id="service-count" class="result-count" aria-live="polite"></p>
     </section>
 
-    <!-- /* Full service list. Part 3: JavaScript builds these cards from js/services-data.js.
-       The static articles below stay in the HTML for visitors and search engines without JavaScript. */ -->
-    <section id="service-list" aria-label="Our services">
-
-
-      <article class="service" id="general-construction">
-        <h2>01 - General Construction</h2>
-        <p>Full-scope general construction services delivered to professional standards, from
-          groundworks through to completion, for commercial and government projects.</p>
-      </article>
-
-      <article class="service" id="civil-construction">
-        <h2>02 - Civil Construction</h2>
-        <p>Civil works including earthworks, roads, and infrastructure, executed with trained
-          personnel and well-maintained plant.</p>
-      </article>
-
-      <article class="service" id="supply-of-aggregates">
-        <h2>03 - Supply of Aggregates</h2>
-        <p>Reliable sourcing and supply of construction aggregates, ensuring consistent quality
-          and on-time delivery to site.</p>
-      </article>
-
-      <article class="service" id="plant-hire-transport">
-        <h2>04 - Plant Hire &amp; Transport Services</h2>
-        <p>Dependable yellow plant, transport, and logistics support for materials, plant, and
+    <section class="section section-tight" aria-label="Service list">
+      <div class="wrap">
+        <div id="service-toolbar" class="toolbar" role="search" hidden>
+          <div class="form-group"><label for="service-search">Search services</label>
+            <input type="search" id="service-search" placeholder="e.g. gravel, roads, pipes" autocomplete="off"></div>
+          <div class="form-group"><label for="service-category">Category</label>
+            <select id="service-category"><option value="all">All categories</option></select></div>
+          <div class="form-group"><label for="service-sort">Sort by</label>
+            <select id="service-sort">
+              <option value="featured">Featured order</option>
+              <option value="name-asc">Name A to Z</option>
+              <option value="name-desc">Name Z to A</option>
+              <option value="fastest">Fastest to mobilise</option>
+            </select></div>
+          <button type="button" id="service-reset" class="button button-quiet">Clear filters</button>
+        </div>
+        <p id="service-count" class="result-count" aria-live="polite"></p>
+        <h2 class="visually-hidden">All services</h2>
+        <div id="service-list" class="cards">
+          <article class="card card-plain" id="general-construction"><div class="card-body"><h3>General Construction</h3><p>Full-scope general construction services delivered to professional standards, from
+          groundworks through to completion, for commercial and government projects.</p><a href="enquiry.html?service=general-construction#enquiry-form">Enquire about this service</a></div></article>
+          <article class="card card-plain" id="civil-construction"><div class="card-body"><h3>Civil Construction</h3><p>Civil works including earthworks, roads, and infrastructure, executed with trained
+          personnel and well-maintained plant.</p><a href="enquiry.html?service=civil-construction#enquiry-form">Enquire about this service</a></div></article>
+          <article class="card card-plain" id="supply-of-aggregates"><div class="card-body"><h3>Supply of Aggregates</h3><p>Reliable sourcing and supply of construction aggregates, ensuring consistent quality
+          and on-time delivery to site.</p><a href="enquiry.html?service=supply-of-aggregates#enquiry-form">Enquire about this service</a></div></article>
+          <article class="card card-plain" id="plant-hire-transport"><div class="card-body"><h3>Plant Hire &amp; Transport Services</h3><p>Dependable yellow plant, transport, and logistics support for materials, plant, and
           equipment - mobilised quickly across projects and locations, backed by our
-          24-hour service commitment.</p>
-      </article>
-
-      <article class="service" id="plumbing-services">
-        <h2>05 - Plumbing Services</h2>
-        <p>Professional plumbing installation and maintenance services for residential,
-          commercial, and municipal facilities.</p>
-      </article>
-
-
+          24-hour service commitment.</p><a href="enquiry.html?service=plant-hire-transport#enquiry-form">Enquire about this service</a></div></article>
+          <article class="card card-plain" id="plumbing-services"><div class="card-body"><h3>Plumbing Services</h3><p>Professional plumbing installation and maintenance services for residential,
+          commercial, and municipal facilities.</p><a href="enquiry.html?service=plumbing-services#enquiry-form">Enquire about this service</a></div></article>
+        </div>
+        <p id="service-empty" class="panel" hidden>No services match your search. Try a different word or clear the filters.</p>
+      </div>
     </section>
-    <p id="service-empty" class="empty-message" hidden>No services match your search. Try a different word or clear the filters.</p>
 
-    <!-- /* Part 3: accordion (jQuery) with frequently asked questions */ -->
-    <section id="faq">
-      <h2>Frequently Asked Questions</h2>
-      <div class="accordion">
-        <div class="accordion-item">
-          <h3>
-            <button type="button" class="accordion-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-panel-1">How quickly can you mobilise to site?</button>
-          </h3>
-          <div class="accordion-panel" id="faq-panel-1">
-            <p>Plant hire and haulage can often be mobilised within one working day. Larger construction projects need more planning time. Use the enquiry form to get an availability estimate for your start date.</p>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3>
-            <button type="button" class="accordion-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">Which areas do you serve?</button>
-          </h3>
-          <div class="accordion-panel" id="faq-panel-2">
-            <p>We work for government departments, municipalities and private clients across South Africa from our Durban head office and Johannesburg branch office.</p>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3>
-            <button type="button" class="accordion-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">Which registrations does Khabzo hold?</button>
-          </h3>
-          <div class="accordion-panel" id="faq-panel-3">
-            <p>Khabzo General Services is a Level 01 B-BBEE contributor, CIDB registered, CSD registered and CIPC registered. The full list is on the About Us page.</p>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3>
-            <button type="button" class="accordion-trigger" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-panel-4">How is a quotation prepared?</button>
-          </h3>
-          <div class="accordion-panel" id="faq-panel-4">
-            <p>Pricing depends on the service, quantity, distance and site conditions. Our enquiry form gives an indicative estimate straight away, and our team confirms a formal quotation afterwards.</p>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3>
-            <button type="button" class="accordion-trigger" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-panel-5">Can you help with tender submissions?</button>
-          </h3>
-          <div class="accordion-panel" id="faq-panel-5">
-            <p>Yes. Choose &ldquo;Tender / subcontracting partnership&rdquo; on the enquiry form and our tendering team will respond within two working days.</p>
-          </div>
+    <section class="section section-paper" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head"><div><h2 id="gallery-title">Gallery</h2><p>Examples of the kinds of work we deliver. Select a photo to enlarge it.</p></div></div>
+        <div class="gallery">
+          <button type="button" class="gallery-item" data-full="images/photos/gabion-retaining-wall-slope.jpg">
+            <img src="images/photos/gabion-retaining-wall-slope-480.jpg" srcset="images/photos/gabion-retaining-wall-slope-480.jpg 480w, images/photos/gabion-retaining-wall-slope-800.jpg 800w" sizes="(max-width: 30rem) 100vw, (max-width: 62rem) 50vw, 290px" width="1200" height="900" loading="lazy" alt="Gabion stone baskets forming a retaining wall on a sloped site">
+            <span>Civil works: gabion retaining structure</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="images/photos/road-asphalt-surfacing-tipper.jpg">
+            <img src="images/photos/road-asphalt-surfacing-tipper-480.jpg" srcset="images/photos/road-asphalt-surfacing-tipper-480.jpg 480w, images/photos/road-asphalt-surfacing-tipper-800.jpg 800w" sizes="(max-width: 30rem) 100vw, (max-width: 62rem) 50vw, 290px" width="900" height="1200" loading="lazy" alt="Tipper truck tipping hot asphalt onto a road, with a roller behind it">
+            <span>Road works: asphalt surfacing</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="images/photos/road-crack-sealing-bitumen.jpg">
+            <img src="images/photos/road-crack-sealing-bitumen-480.jpg" srcset="images/photos/road-crack-sealing-bitumen-480.jpg 480w, images/photos/road-crack-sealing-bitumen-800.jpg 800w" sizes="(max-width: 30rem) 100vw, (max-width: 62rem) 50vw, 290px" width="900" height="1200" loading="lazy" alt="Worker applying hot bitumen to cracks in a road surface">
+            <span>Road maintenance: bitumen crack sealing</span>
+          </button>
+          <button type="button" class="gallery-item" data-full="images/photos/concrete-slab-pour-workers.jpg">
+            <img src="images/photos/concrete-slab-pour-workers-480.jpg" srcset="images/photos/concrete-slab-pour-workers-480.jpg 480w, images/photos/concrete-slab-pour-workers-800.jpg 800w" sizes="(max-width: 30rem) 100vw, (max-width: 62rem) 50vw, 290px" width="1200" height="554" loading="lazy" alt="Workers pouring and levelling a concrete slab with reinforcing steel and timber formwork">
+            <span>General construction: concrete slab pour</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- /* Part 3: project gallery. Each thumbnail opens in the lightbox dialog below. */ -->
-    <section id="gallery">
-      <h2>Project Gallery</h2>
-      <p>Examples of the kinds of work we deliver. Select an image to view it larger, then use the arrow keys or buttons to move through the gallery.</p>
-      <div class="gallery-grid">
-        <button type="button" class="gallery-item" data-full="images/photos/gabion-retaining-wall-slope.jpg" data-alt="Gabion stone-filled wire baskets forming a retaining wall on a sloped site, with timber planks laid across the wire" data-caption="Retaining structure: gabion stone baskets on a slope">
-          <img src="images/photos/gabion-retaining-wall-slope.jpg" width="1200" height="900" loading="lazy" alt="Gabion stone-filled wire baskets forming a retaining wall on a sloped site, with timber planks laid across the wire">
-          <span>Retaining structure: gabion stone baskets on a slope</span>
-        </button>
-        <button type="button" class="gallery-item" data-full="images/photos/road-asphalt-surfacing-tipper.jpg" data-alt="Tipper truck tipping hot asphalt onto a road, with a roller behind it and workers on the pavement" data-caption="Road surfacing: asphalt laid from a tipper truck">
-          <img src="images/photos/road-asphalt-surfacing-tipper.jpg" width="900" height="1200" loading="lazy" alt="Tipper truck tipping hot asphalt onto a road, with a roller behind it and workers on the pavement">
-          <span>Road surfacing: asphalt laid from a tipper truck</span>
-        </button>
-        <button type="button" class="gallery-item" data-full="images/photos/road-crack-sealing-bitumen.jpg" data-alt="Worker applying hot bitumen to cracks in a road surface with a lance from a sealing trailer" data-caption="Road maintenance: bitumen crack sealing">
-          <img src="images/photos/road-crack-sealing-bitumen.jpg" width="900" height="1200" loading="lazy" alt="Worker applying hot bitumen to cracks in a road surface with a lance from a sealing trailer">
-          <span>Road maintenance: bitumen crack sealing</span>
-        </button>
-        <button type="button" class="gallery-item" data-full="images/photos/concrete-slab-pour-workers.jpg" data-alt="Workers pouring and levelling a concrete slab on a building, with reinforcing steel and timber formwork" data-caption="General construction: concrete slab pour">
-          <img src="images/photos/concrete-slab-pour-workers.jpg" width="1200" height="554" loading="lazy" alt="Workers pouring and levelling a concrete slab on a building, with reinforcing steel and timber formwork">
-          <span>General construction: concrete slab pour</span>
-        </button>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="faq">
+          <details><summary>How quickly can you mobilise to site?</summary><p>Plant hire and haulage can often be mobilised within one working day. Larger construction projects need more planning time. Use the enquiry form to get an availability estimate for your start date.</p></details>
+          <details><summary>Which areas do you serve?</summary><p>We work for government departments, municipalities and private clients across South Africa from our Durban head office and Johannesburg branch office.</p></details>
+          <details><summary>Which registrations does Khabzo hold?</summary><p>Khabzo General Services is a Level 01 B-BBEE contributor, CIDB registered, CSD registered and CIPC registered. The full list is on the About Us page.</p></details>
+          <details><summary>How is a quotation prepared?</summary><p>Pricing depends on the service, quantity, distance and site conditions. Our enquiry form gives an indicative estimate straight away, and our team confirms a formal quotation afterwards.</p></details>
+          <details><summary>Can you help with tender submissions?</summary><p>Yes. Choose &ldquo;Tender / subcontracting partnership&rdquo; on the enquiry form and our tendering team will respond within two working days.</p></details>
+        </div>
       </div>
     </section>
 
-    <!-- /* Closing call to action */ -->
-    <section id="services-cta">
-      <h2>Need a Tailored Quotation?</h2>
-      <p>Whether you are preparing a tender submission or need a service provider for an
-        upcoming project, our team can put together a scope and quotation suited to your
-        requirements.</p>
-      <a href="enquiry.html" class="cta-button">Submit an Enquiry</a>
+    <section class="section section-tight cta-band">
+      <div class="wrap">
+        <div><h2>Need a tailored quotation?</h2><p>For a tender submission or an upcoming project.</p></div>
+        <a class="button" href="enquiry.html#enquiry-form">Submit an enquiry</a>
+      </div>
     </section>
-
   </main>
-
-  <!-- /* Part 3: lightbox dialog used by the gallery */ -->
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <h2 id="lightbox-title" class="visually-hidden">Image viewer</h2>
     <figure>
-      <img src="images/photos/concrete-slab-pour-workers.jpg" width="1200" height="554" alt="">
+      <img src="images/photos/concrete-slab-pour-workers-800.jpg" width="1200" height="554" alt="">
       <figcaption></figcaption>
     </figure>
-    <div class="lightbox-controls">
-      <button type="button" class="secondary-button" data-prev>&larr; Previous</button>
-      <button type="button" class="secondary-button" data-next>Next &rarr;</button>
-      <button type="button" class="secondary-button" data-close>Close</button>
+    <div class="actions">
+      <button type="button" class="button button-on-dark" data-prev>Previous</button>
+      <button type="button" class="button button-on-dark" data-next>Next</button>
+      <button type="button" class="button button-on-dark" data-close>Close</button>
     </div>
   </dialog>
 
-  <!-- /* Site footer */ -->
-  <footer>
-    <div class="footer-brand">
-      <picture>
-        <source media="(max-width: 480px)" srcset="images/kgs-logo-240.png">
-        <source media="(min-width: 481px)" srcset="images/kgs-logo-480.png 1x, images/kgs-logo-960.png 2x">
-        <img class="logo" src="images/kgs-logo-480.png" width="480" height="300" alt="Khabzo General Services logo">
-      </picture>
-      <address>
-        Email: <a href="mailto:luthandokhumalo44@gmail.com">luthandokhumalo44@gmail.com</a><br>
-        Phone: <a href="tel:+27638461742">063&nbsp;846&nbsp;1742</a>
-      </address>
-    </div>
-    <div>
-      <h2>Quick Links</h2>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="enquiry.html">Enquiry</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="privacy.html">Privacy Notice</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Offices</h2>
-      <p>Durban (Head Office)<br>Johannesburg (Branch Office)</p>
-      <small>&copy; <span data-year>2026</span> Khabzo General Services (Pty) Ltd. Reg 2026/471243/07. All rights reserved.</small>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <img src="images/kgs-logo-480.png" width="480" height="300" loading="lazy" alt="Khabzo General Services logo">
+        <address>
+          Email: <a href="mailto:luthandokhumalo44@gmail.com">luthandokhumalo44@gmail.com</a><br>
+          Phone: <a href="tel:+27638461742">063&nbsp;846&nbsp;1742</a>
+        </address>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="enquiry.html">Enquiry</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Offices</h2>
+        <p>Durban (head office)<br>Johannesburg (branch office) <span class="tbc">details to be confirmed</span></p>
+      </div>
+      <p class="legal">&copy; <span data-year>2026</span> Khabzo General Services (Pty) Ltd. Reg 2026/471243/07. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="js/vendor/jquery.min.js" defer></script>
   <script src="js/services-data.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/services.js" defer></script>
 </body>
 </html>

@@ -7,6 +7,17 @@ Entries are grouped by project part. The README links to this file.
 
 ---
 
+## Glass UI refactor (December 2026)
+
+- Redesigned the home, about, services, enquiry and contact pages with new design tokens and frosted surfaces.
+- Added compliance, turnaround, capability and company-profile modules to the home and enquiry pages.
+- Split the JavaScript into modules and removed jQuery.
+- Added smaller photo sizes with `srcset`.
+- Marked unconfirmed details (CIDB grade, Johannesburg office, inspection cadence) on the pages.
+- `privacy.html`, `server/`, `services-data.js` and `config.js` are unchanged. See `docs/GLASS-REFACTOR.md`.
+
+---
+
 ## Part 1 feedback follow-up (9 November 2026)
 
 This section records how each point from the Part 1 marking sheet (Thulasaie, 2026) was addressed. The sheet awarded **73 out of 100**. Criteria that scored full marks are not listed.
